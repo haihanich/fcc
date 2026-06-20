@@ -15,47 +15,46 @@
 // https://www.freecodecamp.org/learn/javascript-v9/lab-profile-lookup/lab-profile-lookup
 
 let contacts = [
-  {
-    firstName: "Akira",
-    lastName: "Laine",
-    number: "0543236543",
-    likes: ["Pizza", "Coding", "Brownie Points"],
-  },
-  {
-    firstName: "Harry",
-    lastName: "Potter",
-    number: "0994372684",
-    likes: ["Hogwarts", "Magic", "Hagrid"],
-  },
-  {
-    firstName: "Sherlock",
-    lastName: "Holmes",
-    number: "0487345643",
-    likes: ["Intriguing Cases", "Violin"],
-  },
-  {
-    firstName: "Kristian",
-    lastName: "Vos",
-    number: "unknown",
-    likes: ["JavaScript", "Gaming", "Foxes"],
-  },
+    {
+        firstName: "Akira",
+        lastName: "Laine",
+        number: "0543236543",
+        likes: ["Pizza", "Coding", "Brownie Points"],
+    },
+    {
+        firstName: "Harry",
+        lastName: "Potter",
+        number: "0994372684",
+        likes: ["Hogwarts", "Magic", "Hagrid"],
+    },
+    {
+        firstName: "Sherlock",
+        lastName: "Holmes",
+        number: "0487345643",
+        likes: ["Intriguing Cases", "Violin"],
+    },
+    {
+        firstName: "Kristian",
+        lastName: "Vos",
+        number: "unknown",
+        likes: ["JavaScript", "Gaming", "Foxes"],
+    },
 ];
 
 function lookUpProfile(name, property) {
-  let countNoName = 0;
-  for (let i = 0; i < contacts.length; i++) {
-    if (contacts[i].firstName === name && property in contacts[i]) {
-      return contacts[i][property];
-    } else if (contacts[i].firstName !== name) {
-      countNoName++;
-    } else if (contacts[i].firstName === name && !(property in contacts[i])) {
-      return "No such property";
-    }
+    for (let i = 0; i < contacts.length; i++) {
+        const contact = contacts[i];
 
-    if (countNoName === contacts.length) {
-      return "No such contact";
-    } 
-  }
+        if (contact.firstName === name) {
+            if (Object.hasOwn(contact, property)) {
+                return contact[property];
+            }
+
+            return "No such property";
+        }
+    }
+    
+    return "No such contact";
 }
 
 console.log(lookUpProfile("Kristian", "lastName"));
